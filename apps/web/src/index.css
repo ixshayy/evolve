@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --color-evolve-50: #f2f7f4;
+  --color-evolve-100: #e0ebe4;
+  --color-evolve-200: #c2d7cb;
+  --color-evolve-300: #96b9a8;
+  --color-evolve-400: #6a967f;
+  --color-evolve-500: #4a7a62;
+  --color-evolve-600: #38614d;
+  --color-evolve-700: #2e4e3f;
+  --color-evolve-800: #273f34;
+  --color-evolve-900: #21352c;
+  --color-ink: #15241d;
+  --color-sand: #f6f1e8;
+  --color-mist: #e8f0eb;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-sand);
+  }
+
+  body {
+    min-height: 100vh;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(74, 122, 98, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(74, 122, 98, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(74, 122, 98, 0);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.45s ease-out both;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 0.7s ease-out;
+}
+
+.animate-check-pop {
+  animation: check-pop 0.35s ease-out;
+}

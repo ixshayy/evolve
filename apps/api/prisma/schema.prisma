@@ -1,0 +1,103 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Frequency {
+  DAILY
+  WEEKLY
+}
+
+enum CheckInStatus {
+  DONE
+  SKIPPED
+  MISSED
+}
+
+enum RecommendationType {
+  INTENSIFY
+  STABILIZE
+  SIMPLIFY
+  EXPAND
+  PRUNE
+}
+
+enum RecommendationStatus {
+  PENDING
+  ACCEPTED
+  DISMISSED
+  SNOOZED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  timezone     String   @default("UTC")
+  weekStartsOn String   @default("monday")
+  onboarded    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  habits          Habit[]
+  recommendations Recommendation[]
+}
+
+model Habit {
+  id            String    @id @default(uuid())
+  userId        String
+  name          String
+  category      String?
+  frequency     Frequency @default(DAILY)
+  targetPerWeek Int       @default(7)
+  targetValue   Int?
+  unit          String?
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checkIns        CheckIn[]
+  recommendations Recommendation[]
+
+  @@index([userId, active])
+}
+
+model CheckIn {
+  id        String        @id @default(uuid())
+  habitId   String
+  date      DateTime      @db.Date
+  status    CheckInStatus
+  note      String?
+  createdAt DateTime      @default(now())
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
+  @@index([habitId, date])
+}
+
+model Recommendation {
+  id          String               @id @default(uuid())
+  userId      String
+  habitId     String?
+  type        RecommendationType
+  status      RecommendationStatus @default(PENDING)
+  title       String
+  description String
+  payload     Json
+  periodStart DateTime             @db.Date
+  periodEnd   DateTime             @db.Date
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  habit Habit? @relation(fields: [habitId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([userId, periodStart])
+}

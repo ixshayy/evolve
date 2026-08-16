@@ -1,0 +1,9 @@
+.env
+.pgdata
+node_modules
+dist
+coverage
+*.log
+apps/api/generated
+apps/web/dist
+.DS_Store
